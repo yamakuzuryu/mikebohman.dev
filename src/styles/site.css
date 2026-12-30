@@ -1,0 +1,304 @@
+/* Shared page layout for mpa/ and spa/. Loaded after styles.css and space.css. */
+
+:root {
+	--header-h: 107px;
+	--pad-x: 24px;
+	--logo: 67px;
+	--logo-gap: 16px;
+}
+
+body {
+	font-family: var(--body);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* styles.css styles every <header> as a centred page title block */
+.site-header {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 2;
+	height: var(--header-h);
+	margin: 0;
+	padding: 20px var(--pad-x);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--logo-gap);
+	text-align: left;
+	background: linear-gradient(rgba(2, 4, 12, 0.85), transparent);
+
+	&::after {
+		display: none;
+	}
+}
+
+/* ---- the avatar as a logo ------------------------------------------------ */
+
+.avatar {
+	.site-header &,
+	body:not([data-page='home']) & {
+		--border: 3px;
+		width: var(--logo);
+		gap: 0;
+	}
+}
+
+/* the logo shouldn't bob around */
+.frame {
+	.site-header &,
+	body:not([data-page='home']) & {
+		animation: none;
+	}
+}
+
+/* shown until the live canvas paints, so the logo never opens as an empty disc */
+.disc {
+	background: #16130f url('../assets/mike-2022-cutout.webp') 50% 50% / 100% 100% no-repeat;
+}
+
+/* ---- site title ---------------------------------------------------------- */
+
+.site-title {
+	margin: 0;
+	color: var(--ink);
+	font-family: var(--heading);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	line-height: 1.1;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: opacity 0.6s ease;
+
+	/* beside the logo on child pages */
+	.site-header & {
+		font-size: 1.42rem;
+
+		&:focus-visible {
+			outline: 2px solid var(--gold);
+			outline-offset: 4px;
+		}
+	}
+
+	/* above the centered avatar on home (the avatar is half of min(440px, 90vw, 58vh) tall) */
+	[data-page='home'] & {
+		position: absolute;
+		inset: auto 0 calc(50% + min(220px, 45vw, 29vh) + 40px);
+		text-align: center;
+		font-size: clamp(2rem, 6vw, 3.25rem);
+		letter-spacing: 0.08em;
+	}
+
+	/* stays after the home rule: the SPA's hidden header title matches both */
+	@media (max-width: 520px) {
+		.site-header & {
+			font-size: 1rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+/* ---- navigation ---------------------------------------------------------- */
+
+.site-nav {
+	display: flex;
+	gap: 28px;
+	transition: opacity 0.6s ease;
+
+	/* the SPA header holds only the nav (its avatar is fixed-position), so push right explicitly */
+	.site-header & {
+		margin-left: auto;
+
+		@media (max-width: 520px) {
+			gap: 16px;
+
+			& a {
+				letter-spacing: 0.14em;
+			}
+		}
+	}
+
+	& a {
+		padding: 6px 2px;
+		color: var(--muted);
+		font-size: 0.8rem;
+		letter-spacing: 0.24em;
+		text-transform: uppercase;
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		transition:
+			color 0.2s,
+			border-color 0.2s;
+
+		&:hover,
+		&:focus-visible,
+		&[aria-current='page'] {
+			color: var(--ink);
+			border-color: var(--gold);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--gold);
+			outline-offset: 4px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+/* ---- home ---------------------------------------------------------------- */
+
+[data-page='home'] {
+	& main {
+		position: relative;
+		min-height: 100vh;
+	}
+}
+
+.home-nav {
+	position: absolute;
+	inset: auto 0 clamp(32px, 9vh, 96px);
+	justify-content: center;
+	gap: clamp(28px, 6vw, 56px);
+
+	& a {
+		font-size: 0.9rem;
+	}
+}
+
+/* ---- child pages --------------------------------------------------------- */
+
+/* space.css locks the home page to the viewport; child pages scroll */
+body:not([data-page='home']) {
+	overflow-y: auto;
+
+	& main {
+		display: block;
+		width: min(760px, calc(100% - 48px));
+		min-height: 100vh;
+		margin: 0 auto;
+		padding: calc(var(--header-h) + 24px) 0 88px;
+	}
+}
+
+.page-content {
+	padding: clamp(28px, 5vw, 48px);
+	border: 1px solid rgba(226, 232, 240, 0.12);
+	border-radius: 20px;
+	background: rgba(2, 4, 12, 0.6);
+	backdrop-filter: blur(3px);
+	transition: opacity 0.6s ease;
+
+	& h1 {
+		margin-bottom: 0.4em;
+	}
+
+	& p {
+		color: var(--muted);
+		font-size: 1.05rem;
+		line-height: 1.65;
+	}
+
+	& .kicker {
+		text-align: left;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.projects {
+	margin: 28px 0 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 14px;
+
+	& li {
+		padding: 18px 20px;
+		border: 1px solid rgba(226, 232, 240, 0.1);
+		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.03);
+	}
+
+	& strong {
+		display: block;
+		margin-bottom: 4px;
+		font-family: var(--heading);
+		font-size: 1.2rem;
+		font-weight: 560;
+	}
+
+	& span {
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+}
+
+/* ---- avatar view transition: zoom out in place, zoom in in place ---------- */
+
+/* Different names on purpose: a shared name would make the browser slide one into the other.
+   Unpaired, the old avatar zooms away where it was and the new one zooms in where it lands.
+   Child pages share one name, so child -> child stays paired and the logo doesn't animate;
+   :only-child limits the zoom to the unpaired home <-> child case. */
+.avatar {
+	[data-page='home'] & {
+		view-transition-name: avatar-home;
+	}
+
+	body:not([data-page='home']) & {
+		view-transition-name: avatar-logo;
+	}
+}
+
+/* :where() adds no specificity, so these weigh the same as the bare pseudo-elements */
+:where(:root) {
+	&::view-transition-old(avatar-home):only-child,
+	&::view-transition-old(avatar-logo):only-child {
+		animation: 0.45s cubic-bezier(0.5, 0, 0.75, 0) both avatar-zoom-out;
+	}
+
+	&::view-transition-new(avatar-home):only-child,
+	&::view-transition-new(avatar-logo):only-child {
+		animation: 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.25s both avatar-zoom-in;
+	}
+}
+
+@keyframes avatar-zoom-out {
+	to {
+		opacity: 0;
+		transform: scale(0.15);
+	}
+}
+
+@keyframes avatar-zoom-in {
+	from {
+		opacity: 0;
+		transform: scale(0.15);
+	}
+}
+
+/* ---- hidden while the jump is in progress (see jump.js) ----------------- */
+
+/* the header title and nav stay put between child pages; they only fade to or from home */
+[data-chrome='hidden'] {
+	& .page-content,
+	&[data-fade-header] .site-nav,
+	&[data-fade-header] .site-title {
+		opacity: 0;
+		pointer-events: none;
+	}
+}

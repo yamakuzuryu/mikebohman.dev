@@ -1,0 +1,16 @@
+---
+import Avatar from './Avatar.astro';
+import SiteNav from './SiteNav.astro';
+
+interface Props {
+	page: Page;
+}
+
+const { page } = Astro.props;
+---
+
+<header class="site-header">
+	<Avatar homeLink />
+	<a class="site-title" href="/">Mike Bohman</a>
+	<SiteNav current={page} />
+</header>

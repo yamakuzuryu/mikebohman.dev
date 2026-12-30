@@ -1,0 +1,17 @@
+/* Cross-document view transitions for same-origin navigation when motion is allowed.
+   The avatar's zoom animation and view-transition-name are shared with the SPA. */
+
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+/* :where() adds no specificity, so these weigh the same as the bare pseudo-elements */
+:where(:root) {
+	/* hyperspace is already in the tunnel on both sides, so the page itself only needs a soft blend */
+	&::view-transition-old(root),
+	&::view-transition-new(root) {
+		animation-duration: 0.6s;
+	}
+}

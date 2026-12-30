@@ -1,0 +1,35 @@
+---
+import avatar from '../assets/mike-2022-cutout.webp';
+
+interface Props {
+	/** Make the avatar a link back home (the header logo). */
+	homeLink?: boolean;
+}
+
+const { homeLink = false } = Astro.props;
+---
+
+<figure id="avatar" class="avatar" data-src={avatar.src} data-state="idle">
+	<div class="frame">
+		<div class="halo" aria-hidden="true"></div>
+		<div class="plate">
+			<div class="border-spin" aria-hidden="true"></div>
+			<div class="disc">
+				<div class="fx" aria-hidden="true">
+					<canvas class="prism"></canvas>
+				</div>
+				<div class="glow-spot" aria-hidden="true"></div>
+				<div class="scene">
+					<canvas
+						class="gaze-face"
+						role="img"
+						aria-label="Mike wearing a Fishpond cap, in front of slowly drifting red, green, blue and purple light"
+					></canvas>
+					<div class="shade" aria-hidden="true"></div>
+				</div>
+				<div class="glass" aria-hidden="true"></div>
+			</div>
+		</div>
+		{homeLink && <a class="avatar-hit" href="/" aria-label="Home" />}
+	</div>
+</figure>

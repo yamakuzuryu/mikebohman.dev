@@ -1,0 +1,86 @@
+---
+import '../styles/base.css';
+import '../styles/space.css';
+import '../styles/site.css';
+import '../styles/transition.css';
+import avatar from '../assets/mike-2022-cutout.webp';
+import SiteHeader from '../components/SiteHeader.astro';
+
+interface Props {
+	title: string;
+	page: Page;
+}
+
+const { title, page } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark" />
+		<title>{title}</title>
+		<link rel="preload" as="image" href={avatar.src} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oxanium:wght@500;600;700&display=swap"
+		/>
+		<link rel="expect" href="#avatar" blocking="render" />
+		<!-- Runs before first paint: module scripts are too late to catch `pagereveal`. -->
+		<script is:inline>
+			(() => {
+				const key = 'hsHandoff';
+				const root = document.documentElement;
+				let handoff = null;
+				try {
+					const data = JSON.parse(sessionStorage.getItem(key));
+					sessionStorage.removeItem(key);
+					// older than 10s is a stale tab, not a jump in progress
+					if (data && Date.now() - data.ts < 10000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+						handoff = data;
+					}
+				} catch {
+					// storage blocked: open in open space
+				}
+				// hide before first paint, so the new page doesn't flash its content
+				if (handoff) {
+					root.dataset.chrome = 'hidden';
+					root.toggleAttribute('data-fade-header', !!handoff.fadeHeader);
+				}
+				const revealed = new Promise((resolve) => {
+					if ('PageRevealEvent' in window) {
+						addEventListener('pagereveal', (e) => resolve(e.viewTransition ?? null), { once: true });
+					} else {
+						addEventListener('DOMContentLoaded', () => resolve(null), { once: true });
+					}
+				});
+				window.hsBoot = { key, handoff, revealed };
+			})();
+		</script>
+		<script>
+			import '../scripts/main';
+		</script>
+	</head>
+	<body data-page={page}>
+		<canvas id="space" aria-hidden="true"></canvas>
+		{
+			page === 'home' ? (
+				<main>
+					<slot />
+				</main>
+			) : (
+				<>
+					<SiteHeader page={page} />
+					<main>
+						<article class="page-content">
+							<slot />
+						</article>
+					</main>
+				</>
+			)
+		}
+	</body>
+</html>

@@ -1,0 +1,23 @@
+---
+interface Props {
+	current?: Page;
+	class?: string;
+}
+
+const { current, class: className } = Astro.props;
+
+const links = [
+	{ page: 'about', label: 'About' },
+	{ page: 'work', label: 'Work' },
+];
+---
+
+<nav class:list={['site-nav', className]} aria-label="Primary">
+	{
+		links.map(({ page, label }) => (
+			<a href={`/${page}`} aria-current={page === current ? 'page' : undefined}>
+				{label}
+			</a>
+		))
+	}
+</nav>
