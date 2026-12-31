@@ -3,6 +3,10 @@
 	--ink: #f1f5f9;
 	--muted: #9ca3af;
 	--vivid: #cbd5e1;
+	--prism-red: rgb(225, 29, 72);
+	--prism-green: rgb(16, 185, 129);
+	--prism-blue: rgb(37, 99, 235);
+	--prism-purple: rgb(147, 51, 234);
 	--heading: 'Oxanium', 'Segoe UI', sans-serif;
 	--body: 'Jost', 'Avenir Next', 'Segoe UI', sans-serif;
 	--border: 11px;
