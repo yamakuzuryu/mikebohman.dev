@@ -1,4 +1,4 @@
-type Page = 'home' | 'about' | 'work';
+type Page = 'home' | 'about' | 'experience';
 
 interface Handoff {
 	ts: number;

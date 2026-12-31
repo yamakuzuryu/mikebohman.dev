@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const skills = [
+	'Accessibility',
+	'AI Exploration',
+	'Architecture',
+	'Astro',
+	'Atomic Design',
+	'Bash',
+	'Component Library',
+	'CSS',
+	'Data Visualization',
+	'Debugging',
+	'Design Patterns',
+	'Design System',
+	'HTML',
+	'Internationalization',
+	'JavaScript (TypeScript)',
+	'Performance',
+	'React',
+	'Remix',
+	'Responsive Web Design',
+	'Software Design',
+	'Solid',
+	'Svelte',
+	'Testing (unit, integration, e2e)',
+	'Vite',
+	'Web Design',
+	'Web Platform',
+	'Web Standards',
+];
+
+const experience = [
+	{
+		company: 'BambooHR',
+		role: 'Senior Frontend Software Engineer',
+		dates: 'January 2018 - Present',
+		description:
+			'Build and evolve frontend experiences across billing, reporting, and design systems, combining hands-on product work with architecture, mentoring, and cross-team collaboration.',
+	},
+	{
+		company: 'ClientSuccess',
+		role: 'Senior Frontend Software Engineer',
+		dates: 'October 2014 - January 2018',
+		description:
+			'Built product features and data visualizations at an early-stage startup and helped transition the application from Angular to React.',
+	},
+	{
+		company: 'Additional Experience Since 2005',
+		role: 'Covering web design and development roles across agencies, fintech, healthcare, and nonprofits.',
+		dates: 'January 2005 - October 2014',
+	},
+];
+---
+
+<BaseLayout title="Experience · Mike Bohman" page="experience">
+	<p class="kicker">Experience</p>
+	<h1>Building for <em>all lifeforms</em></h1>
+	<p>Scalable frontend architecture, thoughtful design systems, and the craft of rad UI solutions.</p>
+
+	<section class="experience-section" aria-labelledby="selected-projects">
+		<h2 id="selected-projects">Selected projects</h2>
+		<ul class="projects">
+			{
+				projects.map(({ data }) => (
+					<li>
+						<h3>{data.title}</h3>
+						<p>{data.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="experience-section" aria-labelledby="skills">
+		<h2 id="skills">Skills</h2>
+		<ul class="skills">
+			{skills.map((skill) => <li>{skill}</li>)}
+		</ul>
+	</section>
+
+	<section class="experience-section" aria-labelledby="work-experience">
+		<h2 id="work-experience">Work experience</h2>
+		<ol class="career-list">
+			{
+				experience.map(({ company, role, dates, description }) => (
+					<li>
+						<h3>{company}</h3>
+						<p class="career-role">{role}</p>
+						<p class="career-dates">{dates}</p>
+						{description && <p class="career-description">{description}</p>}
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="experience-section" aria-labelledby="education">
+		<h2 id="education">Education</h2>
+		<ul class="career-list">
+			<li>
+				<h3>Utah Valley University</h3>
+				<p class="career-role">Bachelor of Fine Arts, Graphic Design and Digital Media</p>
+				<p class="career-dates">2008 - 2012</p>
+			</li>
+			<li>
+				<h3>School of Communication Arts in Raleigh</h3>
+				<p class="career-role">Associate in Applied Science, Computer Art and Animation</p>
+				<p class="career-dates">2002 - 2004</p>
+			</li>
+		</ul>
+	</section>
+</BaseLayout>
