@@ -24,6 +24,7 @@ src/pages/         one file per URL
 src/content/       Work page projects (Markdown)
 src/scripts/       hyperspace effect, avatar, gaze, navigation
 src/styles/        global CSS
+public/            favicon, robots.txt, and CNAME copied to dist/
 ```
 
 ## Adding a project
@@ -42,10 +43,9 @@ order: 4
 
 `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup:
 
-1. Create a GitHub repository (public on a free plan) and push this folder to its `main` branch. Commit `package-lock.json`.
-2. In **Settings > Pages**, set **Source** to **GitHub Actions** and the custom domain to `mikebohman.dev`. Actions deployments don't use a `CNAME` file.
-3. At your DNS provider, add A records on the apex domain for `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. Optionally point a `www` CNAME at `<username>.github.io`.
-4. Turn on **Enforce HTTPS**. `.dev` domains only work over HTTPS, so the site won't load until the certificate is issued.
+1. In **Settings > Pages**, set **Source** to **GitHub Actions**. Verify the domain in your GitHub account settings, then set the custom domain to `mikebohman.dev` in Pages settings before changing DNS. The `public/CNAME` file is copied into `dist/`, but Actions deployments ignore it; the Pages setting is required.
+2. At your DNS provider, replace any parking A records on the apex (`@`) with `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. Optionally point the `www` CNAME at `yamakuzuryu.github.io`.
+3. Push your changes to `main` and check the deployment under **Actions**. Turn on **Enforce HTTPS** once the certificate is available. DNS and certificate provisioning can take time; `.dev` domains require HTTPS.
 
 ## Browser support
 
