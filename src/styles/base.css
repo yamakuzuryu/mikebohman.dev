@@ -2,7 +2,7 @@
 	--bg: #0e1013;
 	--ink: #f1f5f9;
 	--muted: #9ca3af;
-	--gold: #cbd5e1;
+	--vivid: #cbd5e1;
 	--heading: 'Oxanium', 'Segoe UI', sans-serif;
 	--body: 'Jost', 'Avenir Next', 'Segoe UI', sans-serif;
 	--border: 11px;
@@ -62,7 +62,7 @@ header {
 		width: 56px;
 		height: 1px;
 		margin: 28px auto 0;
-		background: linear-gradient(90deg, transparent, var(--gold), transparent);
+		background: linear-gradient(90deg, transparent, var(--vivid), transparent);
 	}
 }
 
@@ -71,7 +71,7 @@ header {
 	font-size: 0.72rem;
 	letter-spacing: 0.28em;
 	text-transform: uppercase;
-	color: var(--gold);
+	color: var(--vivid);
 }
 
 h1 {
